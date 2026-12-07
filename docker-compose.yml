@@ -1,0 +1,32 @@
+# Local OrangeHRM + MariaDB for database validation tests.
+#   docker compose up -d
+#   open http://localhost:8200 and finish the installer:
+#     Database Host: mariadb   Port: 3306   Database: orangehrm
+#     Username: orangehrm      Password: orangehrm
+#   then set [app] base_url = http://localhost:8200 and [database] enabled = true
+services:
+  orangehrm:
+    image: orangehrm/orangehrm:latest
+    container_name: orangehrm
+    ports:
+      - "8200:80"
+    depends_on:
+      - mariadb
+    restart: unless-stopped
+
+  mariadb:
+    image: mariadb:11
+    container_name: orangehrm-db
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: orangehrm
+      MARIADB_USER: orangehrm
+      MARIADB_PASSWORD: orangehrm
+    ports:
+      - "3306:3306"
+    volumes:
+      - orangehrm_db:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  orangehrm_db:
