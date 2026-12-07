@@ -1,0 +1,32 @@
+{
+  "manual_total": 132,
+  "automated_flagged": 41,
+  "by_type": {
+    "Functional": 65,
+    "Negative": 24,
+    "UI": 21,
+    "Security": 5,
+    "Boundary": 10,
+    "Database": 7
+  },
+  "by_technique": {
+    "ECP": 65,
+    "BVA": 21,
+    "Error Guessing": 7,
+    "State Transition": 3
+  },
+  "by_priority": {
+    "High": 33,
+    "Medium": 66,
+    "Low": 33
+  },
+  "automated_tests": 36,
+  "automated_by_feature": {
+    "Admin - User Management": 3,
+    "Dashboard": 8,
+    "Database Validation": 7,
+    "Leave": 4,
+    "Login": 10,
+    "PIM - Employees": 4
+  }
+}
